@@ -1,0 +1,123 @@
+:root {
+  --bg-color: #030712;
+  --panel-color: #0f172a;
+  --accent-color: #38bdf8;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --terminal-bg: #1e293b;
+  --success: #10b981;
+  --danger: #ef4444;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* Hero Section */
+.hero {
+  padding: 8rem 0 4rem;
+  text-align: center;
+  background: radial-gradient(circle at 50% 50%, #0c4a6e 0%, #030712 100%);
+}
+
+.hero h1 {
+  font-size: 4rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, #fff 0%, var(--accent-color) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+  font-size: 1.25rem;
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin: 0 auto 2rem;
+}
+
+/* Terminal Simulation */
+.terminal-window {
+  background-color: var(--terminal-bg);
+  border-radius: 0.75rem;
+  border: 1px solid #334155;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  max-width: 800px;
+  margin: 0 auto;
+  font-family: 'Fira Code', 'Courier New', monospace;
+}
+
+.terminal-header {
+  background-color: #334155;
+  padding: 0.75rem 1rem;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.red { background-color: #ff5f56; }
+.yellow { background-color: #ffbd2e; }
+.green { background-color: #27c93f; }
+
+.terminal-body {
+  padding: 1.5rem;
+  text-align: left;
+  font-size: 0.9rem;
+  min-height: 300px;
+}
+
+.command { color: var(--accent-color); }
+.output-success { color: var(--success); }
+.output-error { color: var(--danger); }
+
+/* Features */
+.features {
+  padding: 6rem 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.feature-card {
+  background-color: var(--panel-color);
+  padding: 2rem;
+  border-radius: 1rem;
+  border: 1px solid #1e293b;
+  transition: transform 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent-color);
+}
+
+.cta-button {
+  background-color: var(--accent-color);
+  color: #000;
+  padding: 1rem 2rem;
+  border-radius: 0.5rem;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-block;
+  transition: filter 0.2s;
+}
+
+.cta-button:hover {
+  filter: brightness(1.1);
+}

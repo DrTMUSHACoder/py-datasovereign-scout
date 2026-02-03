@@ -1,0 +1,22 @@
+# Python build/dist artifacts
+build/
+dist/
+*.egg-info/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Environments
+.venv/
+venv/
+ENV/
+
+# Local configuration
+.env
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db

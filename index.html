@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataSovereign-Scout | Detect Ghost Data</title>
+    <style>
+        :root {
+            /* UNIQUE PREMIUM PURPLE & GOLD THEME */
+            --bg-color: #0f0a1e;
+            /* Deep space purple */
+            --panel-color: #1a1232;
+            /* Rich purple */
+            --accent-color: #ffd700;
+            /* Pure gold */
+            --accent-secondary: #ffb830;
+            /* Warm amber */
+            --text-primary: #ffffff;
+            --text-secondary: #c4b5fd;
+            /* Soft lavender */
+            --terminal-bg: #241b3e;
+            /* Elegant violet */
+            --success: #10b981;
+            --danger: #ef4444;
+            --glow: 0 0 30px rgba(255, 215, 0, 0.4);
+            /* Gold glow */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        header {
+            padding: 1rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+        }
+
+        .logo svg {
+            color: var(--accent-color);
+            filter: drop-shadow(var(--glow));
+        }
+
+        nav {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Hero */
+        .hero {
+            padding: 3rem 0 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100vw;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.2) 0%, rgba(255, 215, 0, 0.05) 50%, transparent 70%);
+            z-index: -1;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff 0%, #38bdf8 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.04em;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 650px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: #000;
+            padding: 1rem 2rem;
+            border-radius: 0.75rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 14px rgba(255, 215, 0, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.5);
+        }
+
+        .btn-logic {
+            background-color: var(--panel-color) !important;
+            color: white !important;
+            border: 1px solid var(--accent-color) !important;
+            padding: 0.6rem 1.5rem;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-radius: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-logic:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+            background-color: var(--terminal-bg) !important;
+        }
+
+        .install-box {
+            background: var(--terminal-bg);
+            padding: 1.5rem 2rem;
+            border-radius: 0.75rem;
+            border: 1px solid var(--accent-color);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-family: 'Fira Code', monospace;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+            animation: pulse-border 2s infinite;
+        }
+
+        .install-box:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.4);
+        }
+
+        @keyframes pulse-border {
+            0% {
+                border-color: var(--accent-color);
+                box-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
+            }
+
+            50% {
+                border-color: var(--accent-secondary);
+                box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+            }
+
+            100% {
+                border-color: var(--accent-color);
+                box-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
+            }
+        }
+
+
+        .install-box:hover {
+            border-color: var(--accent-color);
+        }
+
+        .install-box svg {
+            color: var(--text-secondary);
+        }
+
+        /* Terminal */
+        .preview-container {
+            margin-top: -2rem;
+            position: relative;
+            z-index: 5;
+        }
+
+        .terminal {
+            background-color: var(--terminal-bg);
+            border-radius: 1rem;
+            border: 1px solid #334155;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+            overflow: hidden;
+            max-width: 900px;
+            margin: 0 auto;
+            font-family: 'Fira Code', monospace;
+        }
+
+        .terminal-header {
+            background-color: #334155;
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .red {
+            background: #ff5f56;
+        }
+
+        .yellow {
+            background: #ffbd2e;
+        }
+
+        .green {
+            background: #27c93f;
+        }
+
+        .terminal-title {
+            margin-left: auto;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            font-family: sans-serif;
+            font-weight: 500;
+        }
+
+        .terminal-body {
+            padding: 1.5rem 2rem;
+            min-height: 350px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .line {
+            margin-bottom: 0.4rem;
+            opacity: 0;
+            transform: translateY(5px);
+        }
+
+        .line.visible {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.3s ease;
+        }
+
+        .command {
+            color: var(--accent-color);
+        }
+
+        .error {
+            color: var(--danger);
+            font-weight: 700;
+        }
+
+        .success {
+            color: var(--success);
+        }
+
+        .info {
+            color: var(--text-secondary);
+        }
+
+        /* Features */
+        .features {
+            padding: 4rem 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .card {
+            background: var(--panel-color);
+            padding: 2rem 1.5rem;
+            border-radius: 1.5rem;
+            border: 1px solid #1e293b;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(56, 189, 248, 0.05) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-color);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            background: #1e293b;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .card p {
+            color: var(--text-secondary);
+        }
+
+        /* Footer */
+        footer {
+            background: #0f172a;
+            padding: 4rem 0 2rem;
+            text-align: center;
+        }
+
+        .footer-cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            letter-spacing: -0.03em;
+        }
+
+        .footer-cta p {
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+        }
+
+        .copyright {
+            margin-top: 3rem;
+            font-size: 0.85rem;
+            color: #475569;
+        }
+
+        @keyframes pulse {
+            0% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.4;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 8px;
+            height: 1.2em;
+            background: var(--accent-color);
+            vertical-align: middle;
+            margin-left: 4px;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translate(-50%, 20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translate(-50%, 0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="audio-captions"
+        style="position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%); background: rgba(26, 18, 50, 0.95); border: 2px solid var(--accent-color); padding: 1rem 2rem; border-radius: 1rem; color: var(--accent-color); font-weight: 600; font-size: 1.2rem; z-index: 9999; box-shadow: 0 0 30px rgba(0,0,0,0.5); display: none; max-width: 90%; text-align: center; backdrop-filter: blur(10px);">
+        <!-- Captions will appear here -->
+    </div>
+
+    <!-- Live Security Status Widget (Compact Bottom-Right) -->
+    <div
+        style="position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 10000; width: 180px; background: rgba(26, 18, 50, 0.95); border: 1px solid var(--accent-color); border-radius: 0.75rem; padding: 0.75rem; backdrop-filter: blur(15px); box-shadow: 0 5px 20px rgba(0,0,0,0.6); animation: fadeIn 0.8s ease-out; pointer-events: none;">
+        <h3
+            style="color: var(--accent-color); margin-bottom: 0.3rem; display: flex; align-items: center; gap: 0.4rem; font-size: 0.65rem; text-transform: uppercase;">
+            <span
+                style="width: 6px; height: 6px; background: var(--accent-color); border-radius: 50%; display: inline-block; box-shadow: 0 0 8px var(--accent-color); animation: pulse 1s infinite;"></span>
+            Global Impact
+        </h3>
+        <div style="font-size: 1rem; font-weight: 800; color: #fff; margin-bottom: 0.1rem;">
+            <span id="install-counter">0</span>
+        </div>
+        <div style="font-size: 0.6rem; color: var(--text-secondary); font-weight: 600;">Systems Secured</div>
+    </div>
+
+    <!-- Sticky Navigation Wrapper -->
+    <div
+        style="position: sticky; top: 0; z-index: 9999; background: var(--bg-color); border-bottom: 2px solid var(--accent-color); box-shadow: 0 10px 30px rgba(0,0,0,0.5); backdrop-filter: blur(10px);">
+        <div class="container">
+            <header style="padding: 1rem 0;">
+                <div class="logo">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    </svg>
+                    DS-Scout
+                </div>
+                <nav style="display: flex; align-items: center; gap: 1.5rem;">
+                    <div style="display: inline-flex; align-items: center; gap: 0.4rem; background: rgba(255, 215, 0, 0.1); padding: 0.25rem 0.6rem; border-radius: 1rem; border: 1px solid var(--accent-color); cursor: pointer; transition: all 0.3s; white-space: nowrap;"
+                        onclick="toggleAudioGuide()" id="hero-audio-prompt">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
+                            stroke="var(--accent-color)" stroke-width="3" stroke-linecap="round"
+                            stroke-linejoin="round">
+                            <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+                            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        </svg>
+                        <span
+                            style="color: var(--accent-color); font-size: 0.65rem; font-weight: 700; text-transform: uppercase;">Intro</span>
+                    </div>
+                    <a href="#features">Features</a>
+                    <a href="#code-walkthrough">How it Works</a>
+                    <a href="#install">Installation</a>
+                    <a href="https://github.com/DrTMUSHACoder/py-datasovereign-scout.git">GitHub</a>
+                </nav>
+            </header>
+        </div>
+
+        <!-- Developer Contact Banner (Frozen at top) -->
+        <div
+            style="background: linear-gradient(135deg, var(--panel-color), var(--terminal-bg)); border-top: 1px solid var(--border-subtle); padding: 0.75rem 0; text-align: center;">
+            <div class="container"
+                style="display: flex; justify-content: center; align-items: center; gap: 2rem; flex-wrap: wrap;">
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="var(--accent-color)" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    <span style="color: var(--text-secondary); font-size: 0.95rem;">Developed by: <strong
+                            style="color: var(--accent-color);">Dr. T.M. Usha</strong></span>
+                </div>
+                <div style="display: flex; gap: 1.5rem; font-size: 0.9rem; flex-wrap: wrap; justify-content: center;">
+                    <a href="https://www.linkedin.com/in/drtmushacoder/" target="_blank"
+                        style="color: var(--text-secondary); text-decoration: none; display: flex; align-items: center; gap: 0.3rem; transition: color 0.2s;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                            fill="currentColor">
+                            <path
+                                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                        </svg>
+                        LinkedIn
+                    </a>
+                    <a href="mailto:ushawin2020@gmail.com"
+                        style="color: var(--text-secondary); text-decoration: none; display: flex; align-items: center; gap: 0.3rem; transition: color 0.2s;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                            </path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                        ushawin2020@gmail.com
+                    </a>
+                    <span style="color: var(--text-secondary); display: flex; align-items: center; gap: 0.3rem;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <path
+                                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                            </path>
+                        </svg>
+                        +91 9994463686
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+
+
+        <section class="hero">
+            <div style="display: flex; align-items: center; justify-content: center; gap: 3rem; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 300px; max-width: 500px; text-align: left;">
+                    <h1>Stop the Leaks of <br><span style="color: var(--accent-color)">"Ghost Data"</span></h1>
+                    <p>Automatically detect orphaned, sensitive, or unconsented datasets in your infrastructure before
+                        they
+                        become a privacy liability.</p>
+                    <div class="hero-btns" style="justify-content: flex-start; margin-top: 2rem;">
+                        <a href="#install" class="btn-primary">Get Started</a>
+                        <div class="install-box" onclick="copyInstall()" style="margin: 0;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                            </svg>
+                            <span>pip install datasovereign-scout</span>
+                        </div>
+                    </div>
+                </div>
+                <div style="flex: 1; min-width: 300px; max-width: 400px; text-align: center;">
+                    <img src="security_shield.png" alt="Security Shield"
+                        style="width: 100%; max-width: 350px; filter: drop-shadow(0 0 30px var(--glow)); animation: float 3s ease-in-out infinite;">
+                </div>
+            </div>
+        </section>
+
+        <style>
+            @keyframes float {
+
+                0%,
+                100% {
+                    transform: translateY(0px);
+                }
+
+                50% {
+                    transform: translateY(-20px);
+                }
+            }
+        </style>
+
+        <!-- New: Educational & Interactive Section -->
+        <section
+            style="padding: 4rem 0; text-align: center; background: rgba(139, 92, 246, 0.05); border-radius: 2rem; margin-bottom: 4rem; border: 1px solid var(--border-subtle);">
+            <h2 style="font-size: 2.5rem; margin-bottom: 2rem; color: var(--accent-color);">Wait, what is "Ghost Data"?
+                🤔</h2>
+
+            <div
+                style="display: flex; align-items: center; justify-content: center; gap: 3rem; flex-wrap: wrap; max-width: 1000px; margin: 0 auto; text-align: left; padding: 2rem;">
+                <div style="flex: 1; min-width: 300px;">
+                    <img src="ghost_data.png" alt="Ghost Data Concept"
+                        style="width: 100%; border-radius: 1.5rem; box-shadow: 0 0 40px rgba(139, 92, 246, 0.3);">
+                </div>
+                <div style="flex: 1; min-width: 300px;">
+                    <div
+                        style="background: var(--panel-color); padding: 2rem; border-radius: 1rem; border-left: 4px solid var(--accent-color);">
+                        <h3 style="margin-bottom: 1rem; color: var(--accent-color);">🏠 The House Analogy</h3>
+                        <p style="color: var(--text-secondary);">Imagine your computer is a house. You know you have a
+                            fridge and a bed (your <b>manifest</b>).
+                            But down in the basement, there's a dusty old safe with your bank details that you totally
+                            forgot about. <br><br><b>That's Ghost Data.</b> It's dangerous because if someone breaks in,
+                            they find things you didn't even know you were protecting.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <div style="background: var(--panel-color); padding: 1.5rem; border-radius: 1rem; flex: 1; min-width: 250px; cursor: pointer; border: 1px solid var(--border-subtle);"
+                    onclick="playVideoStory()">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        style="margin-bottom: 1rem; color: #fbbf24;">
+                        <path d="M21 15V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z" />
+                        <path d="M12 17v4" />
+                        <path d="M8 21h8" />
+                    </svg>
+                    <h4>Watch Story</h4>
+                    <p style="font-size: 0.8rem; color: var(--text-secondary);">Animated visual guide on detecting
+                        leaks.</p>
+                </div>
+                <div id="audio-btn"
+                    style="background: var(--panel-color); padding: 1.5rem; border-radius: 1rem; flex: 1; min-width: 250px; cursor: pointer; border: 1px solid var(--border-subtle);"
+                    onclick="toggleAudioGuide()">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        style="margin-bottom: 1rem; color: #a78bfa;">
+                        <path d="M11 5L6 9H2v6h4l5 4V5z" />
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                        <path d="M15.53 8.47a5 5 0 0 1 0 7.07" />
+                    </svg>
+                    <h4 id="audio-status">Listen Guide</h4>
+                    <p style="font-size: 0.8rem; color: var(--text-secondary);">AI narration: Why privacy matters
+                        for
+                        everyone.</p>
+                </div>
+            </div>
+
+            <div id="code-walkthrough"
+                style="padding-top: 4rem; border-top: 1px solid var(--border-subtle); text-align: left;">
+                <h2 style="text-align: center; margin-bottom: 1rem;">How it Works (Simple Steps) ⚡</h2>
+                <div style="text-align: center; margin-bottom: 2rem;">
+                    <button class="btn-logic" onclick="playStepLogic()">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M11 5L6 9H2v6h4l5 4V5z" />
+                            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                            <path d="M15.53 8.47a5 5 0 0 1 0 7.07" />
+                        </svg>
+                        Listen to Code Logic
+                    </button>
+                </div>
+
+                <!-- Data Scanning Visual -->
+                <div style="text-align: center; margin-bottom: 3rem;">
+                    <img src="data_scanning.png" alt="Data Scanning Visual"
+                        style="max-width: 800px; width: 100%; border-radius: 1rem; box-shadow: 0 0 30px rgba(255, 215, 0, 0.2); border: 1px solid var(--accent-color);">
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem;">
+                    <div style="background: rgba(0,0,0,0.2); padding: 2rem; border-radius: 1rem; text-align: center;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">👀</div>
+                        <h4 style="color: var(--accent-color); margin-bottom: 1rem;">1. The Search</h4>
+                        <p style="font-size: 0.95rem; color: var(--text-secondary);">The Scout walks through every
+                            folder in your system, looking for any files that might contain data (like Excel or
+                            database files).</p>
+                    </div>
+                    <div style="background: rgba(0,0,0,0.2); padding: 2rem; border-radius: 1rem; text-align: center;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">📝</div>
+                        <h4 style="color: var(--accent-color); margin-bottom: 1rem;">2. The Checklist</h4>
+                        <p style="font-size: 0.95rem; color: var(--text-secondary);">It reads your "Allowed List"
+                            (Manifest). This is the list of files you <i>know</i> about and have approved.</p>
+                    </div>
+                    <div style="background: rgba(0,0,0,0.2); padding: 2rem; border-radius: 1rem; text-align: center;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">🚨</div>
+                        <h4 style="color: var(--accent-color); margin-bottom: 1rem;">3. The Discovery</h4>
+                        <p style="font-size: 0.95rem; color: var(--text-secondary);">It compares the two. Anything
+                            found in step 1 that is NOT in step 2 is flagged as <b>Ghost Data</b>!</p>
+                    </div>
+                </div>
+            </div>
+    </div>
+    </section>
+
+    <div class="preview-container">
+        <div style="text-align: center; margin-bottom: 2rem;">
+            <button class="btn-logic" onclick="playTerminalLogic()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M11 5L6 9H2v6h4l5 4V5z" />
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                    <path d="M15.53 8.47a5 5 0 0 1 0 7.07" />
+                </svg>
+                Listen to Terminal Explanation
+            </button>
+        </div>
+        <div class="terminal">
+            <div class="terminal-header">
+                <div class="dot red"></div>
+                <div class="dot yellow"></div>
+                <div class="dot green"></div>
+                <div class="terminal-title">bash — 900x350</div>
+            </div>
+            <div class="terminal-body" id="terminal-content">
+                <!-- Terminal lines will be injected here -->
+            </div>
+        </div>
+    </div>
+
+    <section class="features" id="features">
+        <div class="card">
+            <div class="card-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.3-4.3" />
+                </svg>
+            </div>
+            <h3>Filesystem Scanning</h3>
+            <p>Recursively scans your storage for CSV, JSON, Parquet, and SQL dumps. No data stone left unturned.
+            </p>
+        </div>
+        <div class="card">
+            <div class="card-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
+                    <polyline points="14 2 14 8 20 8" />
+                </svg>
+            </div>
+            <h3>Manifest Logic</h3>
+            <p>Define authorized assets in a simple YAML manifest. Anything else is flagged as a "Ghost" threat.</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+                    <line x1="12" y1="9" x2="12" y2="13" />
+                    <line x1="12" y1="17" x2="12.01" y2="17" />
+                </svg>
+            </div>
+            <h3>Risk Intelligence</h3>
+            <p>Instant alerts on compliance drift. Know exactly which datasets are missing consent or tracking.</p>
+        </div>
+    </section>
+    </div>
+
+    <footer id="install">
+        <div class="container footer-cta">
+            <h2>Easy 3-Step Setup</h2>
+            <p>Even if you're not a coder, you can run this in 60 seconds.</p>
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <button class="btn-logic" onclick="playSetupLogic()">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M11 5L6 9H2v6h4l5 4V5z" />
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                        <path d="M15.53 8.47a5 5 0 0 1 0 7.07" />
+                    </svg>
+                    Listen to Setup Guide
+                </button>
+            </div>
+
+            <div
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; text-align: left; margin-bottom: 4rem;">
+                <div
+                    style="background: var(--panel-color); padding: 2rem; border-radius: 1rem; border: 1px solid var(--border-subtle);">
+                    <div
+                        style="background: var(--accent-color); color: #000; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-bottom: 1rem;">
+                        1</div>
+                    <h4>Install</h4>
+                    <p style="font-size: 0.85rem; margin-bottom: 1rem; color: var(--text-secondary);">Open your
+                        computer's terminal and type:</p>
+                    <code
+                        style="display: block; background: #000; padding: 0.75rem; border-radius: 0.5rem; color: var(--accent-color); border: 1px solid var(--accent-color);">pip install datasovereign-scout</code>
+                </div>
+
+                <div
+                    style="background: var(--panel-color); padding: 2rem; border-radius: 1rem; border: 1px solid var(--border-subtle);">
+                    <div
+                        style="background: var(--accent-color); color: #000; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-bottom: 1rem;">
+                        2</div>
+                    <h4>The "Known" List</h4>
+                    <p style="font-size: 0.85rem; margin-bottom: 1rem; color: var(--text-secondary);">Create a file
+                        named <b>manifest.yaml</b> and
+                        list what you know you have:</p>
+                    <pre
+                        style="background: #000; padding: 0.75rem; border-radius: 0.5rem; color: #fff; font-size: 0.85rem; border: 1px solid var(--border-subtle);"><code>assets:
+  - my_official_data.csv</code></pre>
+                </div>
+
+                <div
+                    style="background: var(--panel-color); padding: 2rem; border-radius: 1rem; border: 1px solid var(--border-subtle);">
+                    <div
+                        style="background: var(--accent-color); color: #000; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-bottom: 1rem;">
+                        3</div>
+                    <h4>Run the Scout</h4>
+                    <p style="font-size: 0.85rem; margin-bottom: 1rem; color: var(--text-secondary);">Tell the scout to
+                        find anything NOT on your
+                        list:</p>
+                    <code
+                        style="display: block; background: #000; padding: 0.75rem; border-radius: 0.5rem; color: var(--accent-color); border: 1px solid var(--accent-color);">ds-scout scan --manifest manifest.yaml --path ./</code>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <div style="margin-bottom: 1.5rem;">
+                    <img src="security_shield.png" alt="DS Scout"
+                        style="height: 40px; opacity: 0.5; filter: grayscale(1);">
+                </div>
+                © 2026 DataSovereign-Scout Project. Open Source under MIT License.
+                <br><br>
+                <div
+                    style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border-subtle); color: var(--text-secondary); font-size: 0.9rem;">
+                    <strong>Dr. T.M. Usha</strong><br>
+                    <a href="https://www.linkedin.com/in/drtmushacoder/" target="_blank"
+                        style="color: var(--accent-color); text-decoration: none;">LinkedIn Profile</a> •
+                    <a href="mailto:ushawin2020@gmail.com"
+                        style="color: var(--text-secondary); text-decoration: none;">ushawin2020@gmail.com</a> •
+                    <span>+91 9994463686</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function copyInstall() {
+            navigator.clipboard.writeText("pip install datasovereign-scout");
+            alert("Copied to clipboard!");
+        }
+
+        // --- Audio Guide Logic ---
+        let synth = window.speechSynthesis;
+        let utterance = null;
+        let isPlaying = false;
+
+        // --- Welcome Message logic (Top Level) ---
+        window.addEventListener('load', () => {
+            // Ensure page starts at the top
+            window.scrollTo(0, 0);
+            if ('scrollRestoration' in history) {
+                history.scrollRestoration = 'manual';
+            }
+
+            const welcomeText = "Welcome to Data Sovereign Scout. ... This professional Python package, developed by Doctor T M Usha, is a specialized tool designed to discover hidden ghost data and protect your digital privacy. ... We invite you to explore the interactive guides below to see how it works.";
+
+            const speakWelcome = () => {
+                if (!isPlaying) {
+                    startAudio(welcomeText);
+                    document.removeEventListener('click', speakWelcome);
+                    document.removeEventListener('keydown', speakWelcome);
+                }
+            };
+
+            setTimeout(() => {
+                document.addEventListener('click', speakWelcome, { once: true });
+                document.addEventListener('keydown', speakWelcome, { once: true });
+                console.log("Welcome guide active. Interact to hear the intro.");
+            }, 500);
+        });
+
+        function toggleAudioGuide() {
+            if (isPlaying) {
+                stopAudio();
+            } else {
+                const text = "Hi there! I'm your AI guide. ... Ghost Data, is a significant problem for everyone. ... Imagine, your computer is like a house. ... You know what's in your fridge, but... do you know what's in that old safe in the basement? ... Data Sovereign Scout acts as your home inspector. ... It scans your files, compares them to your list of safe data, and alerts you when it finds something... you forgot about. ... This prevents privacy leaks, before they happen.";
+                startAudio(text);
+            }
+        }
+
+        function playStepLogic() {
+            if (isPlaying) {
+                stopAudio();
+            } else {
+                const text = "Let's walk through the internal logic of the tool. ... First, The Search. ... The program runs a recursive search across your entire directory structure. ... It filters every file through two detectors: ... secret markers like .env or .pem extensions, ... and risky keywords like 'backup' or 'password'. ... Second, The Checklist. ... The code parses your YAML manifest file to build an internal memory of 'Authorized Assets'. ... This is your source of truth. ... Third, The Discovery. ... The system compares the search results against the authorized list. ... Any file that wasn't previously approved, is flagged as a Ghost Data threat. ... This simple logic protects your most sensitive information.";
+                startAudio(text);
+            }
+        }
+
+        function playSetupLogic() {
+            if (isPlaying) {
+                stopAudio();
+            } else {
+                const text = "Setting up the Scout is designed to be simple and quick. ... Step one, is Installation. ... You use the standard Python package manager called pip. ... When you run the install command, the Scout tool is added to your global command line. ... Step two, is creating your Known List. ... You create a small file named manifest, dot, y-a-m-l. ... Inside this file, you simply list the names of the files that you trust. ... This tells the Scout what to ignore. ... Step three, is Running the Scan. ... You tell the Scout where to look. ... It will then automatically find every file that is NOT on your trusted list. ... This simple three-step process gives you immediate visibility into your data privacy risks.";
+                startAudio(text);
+            }
+        }
+
+        function playTerminalLogic() {
+            if (isPlaying) {
+                stopAudio();
+            } else {
+                const text = "This is a live simulation of the Data Sovereign Scout in action. ... The yellow command at the top, shows the scout being told to scan a specific data folder, using your manifest file. ... As the program runs, it displays the scouting phase in gray. ... When it hits a file that contains data or a secret, but isn't on your list, it triggers a critical alert in red. ... In this example, it found a forgotten backup file from 2023. ... Finally, it provides a summary of total files scanned, and recommends action. ... This terminal interface is designed to be clear and actionable, for security professionals.";
+                startAudio(text);
+            }
+        }
+
+        function stopAudio() {
+            synth.cancel();
+            isPlaying = false;
+            document.getElementById('audio-status').textContent = 'Listen Guide';
+            document.getElementById('audio-btn').style.background = 'var(--panel-color)';
+            document.querySelectorAll('.btn-logic').forEach(btn => {
+                btn.style.background = 'var(--panel-color)';
+            });
+            document.getElementById('audio-captions').style.display = 'none';
+        }
+
+        function startAudio(text) {
+            // Ensure voices are loaded
+            let voices = synth.getVoices();
+            if (voices.length === 0) {
+                synth.onvoiceschanged = () => setVoiceAndSpeak(text);
+            } else {
+                setVoiceAndSpeak(text);
+            }
+        }
+
+        function setVoiceAndSpeak(text) {
+            utterance = new SpeechSynthesisUtterance(text);
+            utterance.pitch = 1.0;
+            utterance.rate = 0.7; // Very slow, educational pace
+
+            const voices = window.speechSynthesis.getVoices();
+
+            // Advanced Voice Selection: Score-based
+            // 1. Match "India" or "Hindi" (High Priority)
+            // 2. Match "Female" (High Priority)
+            let bestVoice = null;
+            let highestScore = -1;
+
+            voices.forEach(voice => {
+                let score = 0;
+                const name = voice.name.toLowerCase();
+                const lang = voice.lang.toLowerCase();
+
+                // 1. Mandatory Female Check (Heuristic)
+                // If it sounds like a man, penalize it heavily and skip
+                if (name.includes('male') || name.includes('man') || name.includes('boy') ||
+                    name.includes('david') || name.includes('mark') || name.includes('rishi')) {
+                    score -= 1000;
+                }
+
+                // 2. High Quality Brand Matching (Professional)
+                if (name.includes('google')) score += 50;
+                if (name.includes('natural')) score += 40; // High quality edge voices
+
+                // 3. Gender/Name Matching (Targeting Professional Female Voices)
+                if (name.includes('female') || name.includes('woman') || name.includes('girl') ||
+                    name.includes('samantha') || name.includes('zira') || name.includes('veena') ||
+                    name.includes('heera') || name.includes('karen') || name.includes('shruthi')) {
+                    score += 100;
+                }
+
+                // 4. Geographic Preference (Indian English is professional and fits context)
+                if (lang.includes('in') || name.includes('india') || name.includes('hindi')) {
+                    score += 30;
+                }
+
+                // 5. English Language Preference
+                if (lang.includes('en-')) {
+                    score += 10;
+                }
+
+                if (score > highestScore) {
+                    highestScore = score;
+                    bestVoice = voice;
+                }
+            });
+
+            if (bestVoice) {
+                console.log(`Selected Voice: ${bestVoice.name} (Score: ${highestScore})`);
+                utterance.voice = bestVoice;
+            }
+
+            // Pre-process sentence segments
+            const segments = [];
+            const segmentRegex = /[^.!?]+[.!?]*/g;
+            let match;
+            while ((match = segmentRegex.exec(text)) !== null) {
+                segments.push({
+                    displayText: match[0].trim().replace(/\.\.\./g, '').replace(/\s+/g, ' '),
+                    start: match.index,
+                    end: match.index + match[0].length
+                });
+            }
+
+            const captionEl = document.getElementById('audio-captions');
+
+            utterance.onboundary = (event) => {
+                if (event.name !== 'word') return;
+                const charIndex = event.charIndex;
+                const segment = segments.find(s => charIndex >= s.start && charIndex < s.end);
+                if (segment && captionEl.textContent !== segment.displayText) {
+                    captionEl.textContent = segment.displayText;
+                }
+            };
+
+            utterance.onstart = () => {
+                captionEl.style.display = 'block';
+                captionEl.style.animation = 'fadeIn 0.3s ease-out';
+                if (segments.length > 0) captionEl.textContent = segments[0].displayText;
+            };
+
+            utterance.onend = () => {
+                isPlaying = false;
+                document.getElementById('audio-status').textContent = 'Listen Guide';
+                const audioBtn = document.getElementById('audio-btn');
+                if (audioBtn) audioBtn.style.background = 'var(--panel-color)';
+
+                // Reset hero prompt
+                const heroPrompt = document.getElementById('hero-audio-prompt');
+                if (heroPrompt) {
+                    heroPrompt.style.background = 'rgba(255, 215, 0, 0.1)';
+                    heroPrompt.querySelector('span:last-child').style.color = 'var(--accent-color)';
+                    heroPrompt.querySelector('span:last-child').textContent = 'Intro';
+                    const icon = heroPrompt.querySelector('svg');
+                    if (icon) icon.style.stroke = 'var(--accent-color)';
+                }
+
+                captionEl.style.display = 'none';
+            };
+
+            synth.speak(utterance);
+            isPlaying = true;
+            document.getElementById('audio-status').textContent = 'Playing... (Click to Stop)';
+            const audioBtn = document.getElementById('audio-btn');
+            if (audioBtn) {
+                audioBtn.style.background = 'var(--panel-color)';
+                audioBtn.style.borderColor = 'var(--accent-color)';
+            }
+
+            // Update hero prompt
+            const heroPrompt = document.getElementById('hero-audio-prompt');
+            if (heroPrompt) {
+                heroPrompt.style.background = 'var(--accent-color)';
+                heroPrompt.querySelector('span:last-child').style.color = '#000';
+                heroPrompt.querySelector('span:last-child').textContent = 'Playing';
+                const icon = heroPrompt.querySelector('svg');
+                if (icon) icon.style.stroke = '#000';
+            }
+        }
+
+        // --- Video Story Simulation ---
+        function playVideoStory() {
+            alert("🎬 Starting the Visual Story: \n\n1. First, we scan the whole disk.\n2. Then we highlight the 'Authorized' files in Green.\n3. Finally, we turn the 'Ghost Data' Bright Red!\n\nCheck the Terminal window for a preview!");
+
+            // Scroll to terminal
+            const terminal = document.querySelector('.terminal');
+            terminal.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+            // Highlight effect
+            terminal.style.transition = 'border-color 0.5s ease';
+            terminal.style.border = '2px solid #ef4444';
+            setTimeout(() => {
+                terminal.style.border = '1px solid var(--border-subtle)';
+            }, 2000);
+
+            // Reset terminal and play again for emphasis
+            terminalContent.innerHTML = '';
+            currentLine = 0;
+            typeLine();
+        }
+
+        const terminalContent = document.getElementById('terminal-content');
+        const lines = [
+            { text: '$ ds-scout scan --manifest manifest.yaml --path ./data', class: 'command' },
+            { text: 'Scouting for Ghost Data...', class: 'info' },
+            { text: 'Manifest: manifest.yaml', class: 'info' },
+            { text: 'Scan Path: ./data', class: 'info' },
+            { text: '', class: '' },
+            { text: '---------------------------------------------------', class: 'info' },
+            { text: 'CRITICAL: Found 1 orphaned datasets!', class: 'error' },
+            { text: '---------------------------------------------------', class: 'info' },
+            { text: 'Path: ./data/forgotten_backup_2023.csv', class: 'error' },
+            { text: '', class: '' },
+            { text: 'Total Scanned Files: 12', class: 'info' },
+            { text: 'Scan completed. Action recommended.', class: 'success' }
+        ];
+
+        let currentLine = 0;
+
+        function typeLine() {
+            if (currentLine < lines.length) {
+                const lineObj = lines[currentLine];
+                const div = document.createElement('div');
+                div.className = 'line ' + lineObj.class;
+                div.textContent = lineObj.text;
+                terminalContent.appendChild(div);
+
+                // Trigger reflow for animation
+                void div.offsetWidth;
+                div.classList.add('visible');
+
+                currentLine++;
+                setTimeout(typeLine, 800);
+            } else {
+                const cursor = document.createElement('span');
+                cursor.className = 'cursor';
+                terminalContent.appendChild(cursor);
+            }
+        }
+
+        // Start animation after a short delay
+        setTimeout(typeLine, 1000);
+
+        // --- Live Map Simulation ---
+        // REAL DATA MODE: Simulation Disabled
+        const feed = document.getElementById('live-feed');
+        const counter = document.getElementById('install-counter');
+
+        // Initialize to Zero
+        let count = 0;
+        counter.innerText = count.toLocaleString();
+
+        // Clear any "Initializing..." text
+        feed.innerHTML = '<div style="padding: 1rem; color: #64748b;">Waiting for real-time data connection...</div>';
+
+        // Placeholder for future WebSocket connection
+        function connectToRealFeed() {
+            // TODO: Implement real WebSocket connection here
+            console.log("Real-time feed awaiting connection.");
+        }
+
+        connectToRealFeed();
+
+    </script>
+</body>
+
+</html>

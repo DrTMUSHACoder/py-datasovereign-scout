@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "datasovereign-scout"
+version = "0.1.0"
+authors = [
+  { name="Dr. T.M. Usha", email="ushawin2020@gmail.com" },
+]
+description = "A privacy-focused tool to detect orphaned and sensitive datasets."
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = [
+    "pyyaml>=6.0",
+    "pandas>=2.0.0",
+    "click>=8.0.0",
+    "rich>=13.0.0",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+
+[project.urls]
+Homepage = "https://github.com/DrTMUSHACoder/py-datasovereign-scout"
+Repository = "https://github.com/DrTMUSHACoder/py-datasovereign-scout.git"
+"Bug Tracker" = "https://github.com/DrTMUSHACoder/py-datasovereign-scout/issues"
+
+[project.scripts]
+ds-scout = "datasovereign_scout.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
